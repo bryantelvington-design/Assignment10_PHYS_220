@@ -6,3 +6,4 @@ venv/
 results/*.csv
 results/*.png
 !results/.gitkeep
+presentation_script_private.txt
