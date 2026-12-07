@@ -3,6 +3,7 @@
 import unittest
 
 from rocket_sim.model import Rocket, SimulationConfig, atmospheric_density, gravity, simulate
+from rocket_sim.run_analysis import run_design_sweep
 
 
 def test_rocket() -> Rocket:
@@ -35,6 +36,15 @@ class SimulationTests(unittest.TestCase):
     def test_invalid_time_step_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             simulate(test_rocket(), SimulationConfig(time_step=0))
+
+    def test_design_sweep_records_each_combination(self) -> None:
+        records = run_design_sweep(
+            payload_masses=[500.0, 1_000.0],
+            propellant_masses=[8_000.0, 10_000.0],
+            config=SimulationConfig(max_time=20.0, time_step=0.1),
+        )
+        self.assertEqual(len(records), 4)
+        self.assertTrue(all("maximum_altitude_km" in record for record in records))
 
 
 if __name__ == "__main__":
